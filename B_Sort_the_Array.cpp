@@ -1,44 +1,56 @@
 #include <bits/stdc++.h>
+ 
 using namespace std;
-
-#define fast_io ios_base::sync_with_stdio(false); cin.tie(NULL);
-#define ll long long
-
-void solve() {
-    int n,x,y,f=1,s=1;
-    cin>>n;
-    int a[n];
-    vector<int>b;
-    for(int i=0;i<n;i++){
-        cin>>a[i];
-        b.push_back(a[i]);
-    }
-    sort(b.begin(),b.end());
-    for(int i=0;i<n;i++){
-        if(f==1&&a[i]!=b[i]){
-            x=a[i];
-            f--;
-        }
-        else if(f==0&&a[i]!=b[i]){
-            y=b[i];
-            s--;
-        }
-        else if((f==0&&s==0)&&(a[i]!=b[i])){
-            cout<<"NO";
-            return;
-        }
-        else{
-            x=1;
-            y=1;
-        }
-    }
-    cout<<"YES"<<endl<<x<<" "<<y<<endl;
-
-    
-}
-
+ 
+const int N = (int) 1e5 + 5;
+int a[N], b[N];
+ 
 int main() {
-    fast_io;
-    solve();
-    return 0;
+	int n;
+	cin >> n;
+	for (int i = 0; i < n; i++) {
+		cin >> a[i];
+		b[i] = a[i];
+	}
+	map<int, int> mp;
+	sort(b, b + n);
+	for (int i = 0; i < n; i++) {
+		mp[b[i]] = i;
+	}
+	for (int i = 0; i < n; i++) {
+		a[i] = mp[a[i]];
+	}
+	int L = -1;
+	for (int i = 0; i < n; i++) {
+		if (a[i] != i) {
+			L = i;
+			break;
+		}
+	}
+	int R = -1;
+	for (int i = n - 1; i >= 0; i--) {
+		if (a[i] != i) {
+			R = i;
+			break;
+		}
+	}
+	if (L == -1 || R == -1) {
+		cout << "yes" << endl;
+		cout << 1 << " " << 1 << endl;
+	} else {
+		reverse(a + L, a + R + 1);
+		int ok = true;
+		for (int i = 0; i < n; i++) {
+			if (a[i] != i) {
+				ok = false;
+			}
+		}
+		if (ok) {
+			cout << "yes" << endl;
+			cout << L + 1 << " " << R + 1 << endl;
+		} else {
+			cout << "no" << endl;
+		}
+	}
+	return 0;
 }
