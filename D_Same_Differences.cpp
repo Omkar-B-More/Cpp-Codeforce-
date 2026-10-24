@@ -7,15 +7,16 @@ using namespace std;
 void solve() {
     int n;
     cin>>n;
-    int a[n];
-    int check=0;
+    map<int,int> cnt;
+    ll ans=0;
     for(int i=1;i<=n;i++){
-        cin>>a[i];
-        if(a[i]==i){
-            check++;
-        }
+        int x;
+        cin>>x;
+        int key = x-i;
+        ans+=cnt[key];
+        cnt[key]++;
     }
-    cout<<((check-1)*check)/2<<endl;
+    cout<<ans<<"\n";
     
 
 }
